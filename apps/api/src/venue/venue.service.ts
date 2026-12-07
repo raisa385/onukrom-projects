@@ -3,7 +3,7 @@ import { DataSource, EntityManager } from 'typeorm';
 import { Input, integer, phone, string } from '../input.js';
 import { VenueSettings } from './settings.entity.js';
 
-export const VENUE = { name: 'Metroplex Sporting Complex', timezone: 'Asia/Dhaka', currency: 'BDT' };
+export const VENUE = { name: 'The Goal House', location: 'Bashundhara R/A, Dhaka', bookingUrl: 'https://turfly.app/t/c4740f19-2a33-4047-bf0f-cb59a62dfa24', timezone: 'Asia/Dhaka', currency: 'BDT' };
 export const educationalDemo = process.env.EDUCATIONAL_DEMO === 'true';
 
 @Injectable()

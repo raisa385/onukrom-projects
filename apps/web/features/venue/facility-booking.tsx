@@ -31,7 +31,7 @@ export function FacilityBooking() {
 
   return <>
     <section id="facilities" className="facility-section">
-      <div className="section-heading metro-heading"><div><h2>Explore the complex</h2><p>Find a facility and choose how you want to play.</p></div></div>
+      <div className="section-heading pitch-heading"><div><h2>Demo facilities</h2><p>Explore the sample facility catalog.</p></div></div>
       {locked && <Notice>Finish your current reservation before switching facilities.</Notice>}
       {error && <Notice error>{error}</Notice>}
       {loading && <Notice>Loading facilities…</Notice>}
@@ -47,20 +47,20 @@ export function FacilityBooking() {
               if (locked && current?.slug !== facility.slug) { event.preventDefault(); return; }
               setSelected(facility.slug);
             }}>View availability <ArrowDownRight size={18}/></a> :
-              <a className="facility-action" href={site.contact}>Ask about access <ArrowUpRight size={18}/></a>}
+              <a className="facility-action" href={site.bookingUrl}>View venue on Turfly <ArrowUpRight size={18}/></a>}
           </div>
         </article>)}
       </div>
       {!loading && facilities.length > 0 && <p className="muted small mt-3">Facility images are illustrative.</p>}
     </section>
-    <section id="schedule" className="booking-section metro-booking">
-      <div className="section-heading metro-heading"><div><h2>Book a session</h2><p>Choose a facility, then pick a date and time.</p></div><span className="time-zone"><CalendarDays size={15}/> Dhaka time</span></div>
+    <section id="schedule" className="booking-section pitch-booking">
+      <div className="section-heading pitch-heading"><div><h2>Demo schedule</h2><p>Choose a facility, then pick a date and time.</p></div><span className="time-zone"><CalendarDays size={15}/> Dhaka time</span></div>
       {current ? <>
         <div className="facility-switch" role="group" aria-label="Booking facility">
           {bookable.map(facility => <button key={facility.slug} aria-pressed={selected === facility.slug} disabled={locked && selected !== facility.slug} onClick={() => setSelected(facility.slug)}>{facility.name}</button>)}
         </div>
         <Schedule key={current.slug} facility={current} onCheckout={setLocked}/>
-      </> : !loading && <Notice>Contact Metroplex to ask about facility availability.</Notice>}
+      </> : !loading && <Notice>Check Turfly for live pitch availability.</Notice>}
     </section>
   </>;
 }

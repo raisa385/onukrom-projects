@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import { site } from '../venue/site';
 import type { ReactNode } from 'react';
 
 export function InfoPage({ title, description, children }: { title: string; description: string; children: ReactNode }) {
@@ -12,5 +12,5 @@ export function InfoPage({ title, description, children }: { title: string; desc
 }
 
 export function BookingLink() {
-  return <Link href="/#schedule" className="button primary">Find a slot <ArrowUpRight size={17}/></Link>;
+  return <a href={site.bookingUrl} className="button primary">Book on Turfly <ArrowUpRight size={17}/></a>;
 }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, CalendarDays, History } from 'lucide-react';
 import { Booking, calendar, dhakaDate, hours, money, Notice, Status } from '../shared';
+import { educationalDemo, site } from '../venue/site';
 import { PaymentForm } from '../booking/payment-form';
 
 export function BookingList({ bookings, onPayment }: { bookings?: Booking[]; onPayment: () => void }) {
@@ -22,7 +23,9 @@ export function BookingList({ bookings, onPayment }: { bookings?: Booking[]; onP
     </div>
     {visible.length === 0 ? <section className="card booking-empty">
       <h2>{tab === 'upcoming' ? 'No upcoming bookings' : 'No previous bookings yet'}</h2>
-      {tab === 'upcoming' && <Link className="button primary" href="/#schedule">Find a slot <ArrowRight size={17}/></Link>}
+      {tab === 'upcoming' && <a className="button primary" href={educationalDemo ? "/#schedule" : site.bookingUrl}>
+        {educationalDemo ? "Find a demo slot" : "Book on Turfly"} <ArrowRight size={17}/>
+      </a>}
     </section> : visible.map(booking => <article className="card booking-record" key={booking.id}>
       <div className="row booking-item"><div>
         <h2>{calendar(dhakaDate(new Date(booking.startsAt)), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</h2>

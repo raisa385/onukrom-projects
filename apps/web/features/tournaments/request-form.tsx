@@ -4,7 +4,7 @@ import { CalendarDays, Check, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorMessage, Notice, read } from '../shared';
 import { Button } from '../ui/button';
-import type { Facility } from '../venue/site';
+import { educationalDemo, site, type Facility } from '../venue/site';
 import { WindowFields } from './window-fields';
 
 export function TournamentRequestForm() {
@@ -16,7 +16,7 @@ export function TournamentRequestForm() {
 
   useEffect(() => {
     let active = true;
-    api<Facility[]>('/facilities').then(result => { if (active) setFacilities(result); })
+    api<Facility[]>('/facilities').then(result => { if (active) setFacilities(educationalDemo ? result : result.filter(facility => facility.slug === 'futsal')); })
       .catch(error => { if (active) setLoadError(errorMessage(error)); });
     return () => { active = false; };
   }, []);
@@ -24,7 +24,7 @@ export function TournamentRequestForm() {
   return <section className="card admin-form">
     {receipt ? <div className="stack">
       <div className="calendar-title"><span className="calendar-icon"><Check size={21}/></span><h2>Request received</h2></div>
-      <p>Metroplex will review the requested time. The venue can contact you using the number you provided.</p>
+      <p>{site.name} will review the requested time. The venue can contact you using the number you provided.</p>
       <p className="muted small wrap-anywhere">Request reference <strong>{receipt}</strong></p>
       <Button variant="secondary" onClick={() => { setReceipt(''); setError(''); }}>Submit another request</Button>
     </div> : <>
@@ -46,7 +46,7 @@ export function TournamentRequestForm() {
           <label>Tournament name<input name="title" maxLength={100} required/></label>
           <label>Facility<select name="facility" className="form-select" defaultValue="" required>
             <option value="" disabled>{facilities.length ? 'Choose a facility' : 'No facilities loaded'}</option>
-            {facilities.map(facility => <option key={facility.slug} value={facility.slug}>{facility.name}</option>)}
+            {facilities.map(facility => <option key={facility.slug} value={facility.slug}>{educationalDemo ? facility.name : site.name}</option>)}
           </select></label>
           <label>Organizer name<input name="organizer" autoComplete="name" maxLength={100} required/></label>
           <label>Contact number<input name="phone" type="tel" autoComplete="tel" maxLength={20} required/></label>

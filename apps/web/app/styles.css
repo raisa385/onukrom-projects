@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f8f4;
-  --color-ink: #13261c;
-  --color-muted: #53665a;
-  --color-line: #dfe7df;
-  --color-moss: #246044;
-  --color-forest: #18412d;
-  --color-wash: #eaf3e9;
-  --color-lime: #c9f277;
+  --color-paper: #f4faf3;
+  --color-ink: #102518;
+  --color-muted: #405d49;
+  --color-line: #d1e5d4;
+  --color-moss: #176437;
+  --color-forest: #104629;
+  --color-wash: #e2f3e4;
+  --color-lime: #baf46c;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -41,7 +41,7 @@
   .nav-links a:hover, .summary a:not(.button):hover { @apply text-moss underline; }
   .admin-link { @apply flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5; }
   .hero { @apply relative mt-6 isolate flex min-h-[340px] items-center overflow-hidden rounded-[22px] bg-forest sm:min-h-[390px]; 
-    background-image: linear-gradient(90deg, rgba(10,33,23,.98) 0%, rgba(10,33,23,.86) 30%, rgba(10,33,23,.18) 82%), url('/arena.webp');
+    background-image: linear-gradient(90deg, rgba(10,33,23,.98) 0%, rgba(10,33,23,.86) 30%, rgba(10,33,23,.18) 82%), url('/facilities/futsal.webp');
     background-size: cover;
     background-position: center 61%;
   }
@@ -171,7 +171,7 @@
 
   .booking-ticket { @apply overflow-hidden rounded-[22px] border-t-0 p-0 sm:p-0 lg:sticky lg:top-5; }
   .ticket-header { @apply flex items-center gap-3 bg-forest px-5 py-4 text-white sm:px-6;
-    background-image: radial-gradient(ellipse at 100% 0%, #35704f, transparent 75%);
+    background-image: radial-gradient(ellipse at 100% 0%, #247a46, transparent 75%);
   }
   .ticket-icon { @apply grid size-9 shrink-0 place-items-center rounded-lg border border-white/20 bg-white/10 text-lime; }
   .ticket-body { @apply p-4 sm:p-5; }
@@ -211,7 +211,7 @@
 
   .info-page { @apply max-w-[970px]; }
   .info-heading { @apply mb-5 rounded-[22px] bg-forest px-6 py-8 text-white sm:px-9 sm:py-11;
-    background-image: radial-gradient(ellipse at 95% 0%, #35704f, transparent 75%);
+    background-image: radial-gradient(ellipse at 95% 0%, #247a46, transparent 75%);
   }
   .info-heading p { @apply mt-3 max-w-xl text-sm text-white/85 sm:text-base; }
   .info-content { @apply grid gap-4; }
@@ -229,25 +229,26 @@
   .faq-list p { @apply pb-1 pt-1; }
   .info-content a:not(.button) { @apply font-semibold text-moss underline underline-offset-2; }
 
-  .metro-brand { @apply text-base font-extrabold leading-none tracking-[0.055em]; }
-  .metro-brand .brand-icon { @apply size-10 rounded-lg bg-[#14261e] text-lime; }
-  .metro-brand small { @apply mt-1 block text-[9px] font-semibold tracking-[0.19em] text-muted; }
-  .metro-hero { @apply mt-5 grid overflow-hidden rounded-[24px] bg-[#11261d] text-white sm:mt-7 lg:grid-cols-[0.96fr_1.04fr]; }
-  .metro-hero-copy { @apply relative z-10 py-9 pl-6 pr-5 sm:px-10 sm:py-12 lg:pt-14 lg:pb-15; }
-  .metro-location { @apply mb-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white/90; }
-  .metro-location svg { @apply text-lime; }
-  .metro-hero h1 { @apply text-[clamp(3.05rem,7.1vw,6.15rem)] leading-[0.9] font-extrabold tracking-[-0.078em]; }
-  .metro-hero em { @apply text-lime not-italic; }
-  .metro-hero p { @apply mt-5 max-w-sm text-sm text-white/75 sm:text-base; }
-  .metro-hero-picture { @apply min-h-52 bg-cover bg-center sm:min-h-66 lg:min-h-full;
-    background-image: linear-gradient(180deg, #11261d22, transparent 50%), url('/facilities/futsal.webp');
-    background-position: 58% center;
+  .pitch-brand { @apply text-base font-extrabold leading-none tracking-[0.055em]; }
+  .pitch-brand .brand-icon { @apply size-10 rounded-lg bg-[#104629] text-lime; }
+  .pitch-hero { @apply mt-5 grid overflow-hidden rounded-[24px] bg-[#09351e] text-white sm:mt-7 lg:grid-cols-[0.96fr_1.04fr]; }
+  .pitch-hero-copy { @apply relative z-10 py-9 pl-6 pr-5 sm:px-10 sm:py-12 lg:pt-14 lg:pb-15; }
+  .pitch-location { @apply mb-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white/90; }
+  .pitch-location svg { @apply text-lime; }
+  .pitch-hero h1 { @apply text-[clamp(3.05rem,7.1vw,6.15rem)] leading-[0.9] font-extrabold tracking-[-0.078em]; }
+  .pitch-hero em { @apply text-lime not-italic; }
+  .pitch-hero p { @apply mt-5 max-w-sm text-sm text-white/75 sm:text-base; }
+  .pitch-hero-picture { @apply min-h-52 bg-cover bg-center sm:min-h-66 lg:min-h-full;
+    background-image: linear-gradient(180deg, #09351e22, transparent 50%), url('/facilities/futsal.webp');
+    background-position: center;
   }
-  .metro-actions { @apply mt-6 flex flex-wrap items-center gap-x-5 gap-y-3; }
-  .metro-primary { @apply bg-lime text-[#11261d] hover:bg-[#d9fc9a]; }
-  .metro-text-link { @apply inline-flex items-center gap-1.5 text-sm font-semibold hover:text-lime; }
+  .pitch-actions { @apply mt-6 flex flex-wrap items-center gap-x-5 gap-y-3; }
+  .pitch-primary { @apply bg-lime text-[#09351e] hover:bg-[#d9fc9a]; }
+  .pitch-text-link { @apply inline-flex items-center gap-1.5 text-sm font-semibold hover:text-lime; }
   .facility-section { @apply mt-10 scroll-mt-6 sm:mt-15; }
-  .metro-heading h2 { @apply text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.055em]; }
+  .pitch-heading h2 { @apply text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.055em]; }
+  .pitch-gallery { @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4; }
+  .pitch-gallery img { @apply aspect-[4/3] w-full rounded-xl bg-wash object-cover; }
   .facility-grid { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
   .facility-card { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-md; }
   .facility-photo { @apply relative isolate flex aspect-[2.05] items-start bg-forest bg-cover bg-center p-3;
@@ -259,7 +260,7 @@
   .facility-body p { @apply mt-1 mb-4 text-sm text-muted; }
   .facility-action { @apply mt-auto flex items-center justify-between gap-2 border-t border-line pt-2.5 text-sm font-bold text-forest hover:text-moss; }
   .facility-action[aria-disabled=true] { @apply cursor-default opacity-50; }
-  .metro-booking { @apply mt-12 sm:mt-15; }
+  .pitch-booking { @apply mt-12 sm:mt-15; }
   .facility-switch { @apply mb-4 flex flex-wrap gap-2; }
   .facility-switch button { @apply rounded-full border border-line bg-white px-3.5 py-2 text-sm font-semibold text-muted hover:bg-wash disabled:opacity-50; }
   .facility-switch button[aria-pressed=true] { @apply border-forest bg-forest text-white; }

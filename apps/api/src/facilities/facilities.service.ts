@@ -5,12 +5,12 @@ import { Facility } from './facility.entity.js';
 
 export const DEFAULT_FACILITY = 'futsal';
 const sports = ['futsal', 'badminton', 'swimming', 'cricket', 'gym', 'billiards', 'other'];
-const catalog = [
-  { slug: 'futsal', name: 'Indoor Futsal', sport: 'futsal', description: 'Bring your team for a match on the covered football turf.', duration: 90 },
+const turf = { slug: DEFAULT_FACILITY, name: 'The Goal House', sport: 'futsal', description: 'Football turf in Bashundhara R/A, Dhaka, with parking and Wi-Fi. Book on Turfly.', duration: 90 };
+const demoCatalog = [
   { slug: 'badminton', name: 'Badminton', sport: 'badminton', description: 'Reserve an indoor court for singles, doubles, or practice.', duration: 60 },
   { slug: 'swimming', name: 'Swimming Pool', sport: 'swimming', description: 'Find a session for your next swim at the indoor pool.', duration: 60 },
   { slug: 'cricket', name: 'Cricket Nets', sport: 'cricket', description: 'Work on your batting and bowling with a dedicated practice session.', duration: 60 },
-  { slug: 'gym', name: 'Express Gym', sport: 'gym', description: 'Ask Metroplex about training access and available options.', bookable: false },
+  { slug: 'gym', name: 'Express Gym', sport: 'gym', description: 'Sample catalog entry for gym access.', bookable: false },
   { slug: 'billiards', name: '8-Ball Pool', sport: 'billiards', description: 'Get in touch about table availability and a game of 8-ball.', bookable: false },
 ];
 
@@ -25,7 +25,13 @@ export class FacilitiesService {
   constructor(private readonly db: DataSource) {}
 
   async initialize() {
-    await this.db.getRepository(Facility).createQueryBuilder().insert().values(catalog).orIgnore().execute();
+    const facilities = this.db.getRepository(Facility);
+    const catalog = process.env.EDUCATIONAL_DEMO === 'true' ? [turf, ...demoCatalog] : [turf];
+    await facilities.createQueryBuilder().insert().values(catalog).orIgnore().execute();
+    await facilities.update(
+      { slug: DEFAULT_FACILITY, name: 'Indoor Futsal', description: 'Bring your team for a match on the covered football turf.' },
+      { name: turf.name, description: turf.description },
+    );
   }
 
   async list(admin = false) {
